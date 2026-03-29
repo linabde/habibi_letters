@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;family=Amiri&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-surface": "#31302d",
+              "secondary": "#745a27",
+              "surface-variant": "#e6e2dd",
+              "surface-container-low": "#f7f3ee",
+              "on-surface-variant": "#514346",
+              "outline-variant": "#d6c2c5",
+              "on-surface": "#1c1c19",
+              "on-secondary-container": "#795f2b",
+              "tertiary": "#645d5e",
+              "on-primary-fixed": "#380a1b",
+              "tertiary-fixed-dim": "#cec4c6",
+              "inverse-on-surface": "#f4f0eb",
+              "secondary-fixed": "#ffdea4",
+              "on-secondary-fixed": "#261900",
+              "secondary-fixed-dim": "#e4c285",
+              "on-primary-fixed-variant": "#6d3546",
+              "surface-container-high": "#ebe8e3",
+              "secondary-container": "#fedb9b",
+              "on-background": "#1c1c19",
+              "surface-container-lowest": "#ffffff",
+              "primary-container": "#f2a7bb",
+              "on-secondary-fixed-variant": "#5a4312",
+              "outline": "#847376",
+              "on-primary-container": "#723a4b",
+              "on-tertiary-fixed-variant": "#4c4547",
+              "on-error-container": "#93000a",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e6e2dd",
+              "on-primary": "#ffffff",
+              "on-tertiary-container": "#50494b",
+              "primary-fixed-dim": "#feb1c6",
+              "background": "#fdf9f4",
+              "surface-container": "#f1ede8",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed": "#1f1a1c",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "primary-fixed": "#ffd9e1",
+              "primary": "#884c5e",
+              "surface-bright": "#fdf9f4",
+              "inverse-primary": "#feb1c6",
+              "surface-dim": "#ddd9d5",
+              "tertiary-container": "#c3b9bb",
+              "surface": "#fdf9f4",
+              "surface-tint": "#884c5e",
+              "tertiary-fixed": "#ebe0e2",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"],
+              "arabic": ["Amiri"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+</script>
+        <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            }
+            .bg-particles {
+                background-image: radial-gradient(circle at 50% 50%, rgba(242, 167, 187, 0.05) 0%, transparent 60%);
+            }
+            .vignette {
+                box-shadow: inset 0 0 150px rgba(136, 76, 94, 0.03);
+            }
+            .floating-particle {
+                position: absolute;
+                width: 8px;
+                height: 8px;
+                background: #f2a7bb;
+                border-radius: 50%;
+                opacity: 0.15;
+                filter: blur(4px);
+            }
+        </style>
+        <style>
+            body {
+            min-height: max(884px, 100dvh);
+            }
+        </style>
+    </head>
+    <body class="bg-background text-on-surface font-body min-h-screen relative overflow-x-hidden flex flex-col">
+        <!-- Global Background Elements -->
+        <div class="fixed inset-0 pointer-events-none z-0 bg-particles vignette"></div>
+        <!-- Simulated drifting particles (static representation of floating motes) -->
+        <div class="floating-particle" style="top: 15%; left: 10%;"></div>
+        <div class="floating-particle" style="top: 45%; right: 15%; width: 12px; height: 12px;"></div>
+        <div class="floating-particle" style="bottom: 20%; left: 25%;"></div>
+        <div class="floating-particle" style="top: 70%; right: 40%; width: 6px; height: 6px;"></div>
+        <!-- Top Navigation (TopAppBar Shared Component) -->
+        <header class="fixed top-0 w-full z-50 bg-white/60 dark:bg-stone-950/60 backdrop-blur-xl shadow-[0_20px_40px_rgba(136,76,94,0.06)] flex items-center justify-between px-6 py-4">
+            <div class="flex items-center gap-4">
+                <button class="text-rose-900 dark:text-rose-200 hover:opacity-70 transition-opacity duration-500">
+                    <span class="material-symbols-outlined" data-icon="home">home</span>
+                </button>
+                <span class="text-rose-800 dark:text-rose-300 font-headline italic text-lg tracking-widest uppercase">Lïna's Letters</span>
+            </div>
+            <!--<div class="hidden md:flex items-center gap-8">
+                <a class="text-rose-900 dark:text-rose-100 font-bold hover:opacity-70 transition-opacity duration-500" href="#">Home</a>
+                <a class="text-rose-800/50 dark:text-rose-200/50 hover:opacity-70 transition-opacity duration-500" href="#">Journal</a>
+                <a class="text-rose-800/50 dark:text-rose-200/50 hover:opacity-70 transition-opacity duration-500" href="#">Settings</a>-->
+            </div>
+        </header>
+        <!-- Main Content Area -->
+        <main class="flex-grow flex flex-col items-center justify-center px-6 pt-32 pb-24 relative z-10 max-w-7xl mx-auto w-full">
+            <!-- Centerpiece Greeting -->
+            <section class="text-center mb-16 space-y-8 max-w-2xl">
+                <div class="flex justify-center mb-6">
+                    <div class="text-primary/40 font-arabic text-3xl opacity-60 italic tracking-widest px-4 border-b border-primary/10 pb-2">
+                        بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+                    </div>
+                </div>
+                <h1 class="font-headline text-5xl md:text-6xl text-primary italic font-light tracking-tight leading-tight">
+                    Comment te sens-tu ?
+                </h1>
+                <p class="text-on-surface-variant/70 font-body text-lg max-w-md mx-auto leading-relaxed">
+                    Prends un instant pour écouter ton cœur ensuite choisis le sentiment qui t'habite.
+                </p>
+            </section>
+            <!-- Mood Selection (Bento Grid Style) -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6 w-full px-4 md:px-0">
+                <!-- Card 1: Triste -->
+                <button data-mood="triste" onclick="choisirMood('triste')" class="group relative flex flex-col items-center justify-center p-8 rounded-xl bg-surface-container-lowest/40 backdrop-blur-md border border-outline-variant/15 hover:bg-surface-container-lowest/80 transition-all duration-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/5">
+                    <div class="w-16 h-16 mb-6 flex items-center justify-center text-3xl bg-primary-container/20 rounded-full group-hover:scale-110 transition-transform duration-500">
+                        🌧️
+                    </div>
+                    <span class="font-headline text-primary text-lg font-medium">Je suis triste</span>
+                    <div class="absolute inset-0 rounded-xl ring-2 ring-primary/0 group-hover:ring-primary/10 transition-all duration-700"></div>
+                </button>
+                <!-- Card 2: Stressée -->
+                <button data-mood="stressée" onclick="choisirMood('stressée')" class="group relative flex flex-col items-center justify-center p-8 rounded-xl bg-surface-container-lowest/40 backdrop-blur-md border border-outline-variant/15 hover:bg-surface-container-lowest/80 transition-all duration-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/5">
+                    <div class="w-16 h-16 mb-6 flex items-center justify-center text-3xl bg-secondary-container/20 rounded-full group-hover:scale-110 transition-transform duration-500">
+                        😮‍💨
+                    </div>
+                    <span class="font-headline text-primary text-lg font-medium">Je suis stressée</span>
+                    <div class="absolute inset-0 rounded-xl ring-2 ring-primary/0 group-hover:ring-primary/10 transition-all duration-700"></div>
+                </button>
+                <!-- Card 3: Fatiguée -->
+                <button data-mood="fatiguée" onclick="choisirMood('fatiguée')" class="group relative flex flex-col items-center justify-center p-8 rounded-xl bg-surface-container-lowest/40 backdrop-blur-md border border-outline-variant/15 hover:bg-surface-container-lowest/80 transition-all duration-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/5">
+                    <div class="w-16 h-16 mb-6 flex items-center justify-center text-3xl bg-tertiary-fixed/20 rounded-full group-hover:scale-110 transition-transform duration-500">
+                        😴
+                    </div>
+                    <span class="font-headline text-primary text-lg font-medium">Je suis fatiguée</span>
+                    <div class="absolute inset-0 rounded-xl ring-2 ring-primary/0 group-hover:ring-primary/10 transition-all duration-700"></div>
+                </button>
+                <!-- Card 4: Amour -->
+                <button data-mood="amour" onclick="choisirMood('amour')" class="group relative flex flex-col items-center justify-center p-8 rounded-xl bg-surface-container-lowest/40 backdrop-blur-md border border-outline-variant/15 hover:bg-surface-container-lowest/80 transition-all duration-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/5">
+                    <div class="w-16 h-16 mb-6 flex items-center justify-center text-3xl bg-primary-container/30 rounded-full group-hover:scale-110 transition-transform duration-500">
+                        🌸
+                    </div>
+                    <span class="font-headline text-primary text-lg font-medium">J'ai besoin d'amour</span>
+                    <div class="absolute inset-0 rounded-xl ring-2 ring-primary/0 group-hover:ring-primary/10 transition-all duration-700"></div>
+                </button>
+                <!-- Card 5: Allah -->
+                <button data-mood="allah" onclick="choisirMood('allah')" class="group relative flex flex-col items-center justify-center p-8 rounded-xl bg-surface-container-lowest/40 backdrop-blur-md border border-outline-variant/15 hover:bg-surface-container-lowest/80 transition-all duration-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/5 md:col-span-1">
+                    <div class="w-16 h-16 mb-6 flex items-center justify-center text-3xl bg-secondary-fixed/30 rounded-full group-hover:scale-110 transition-transform duration-500">
+                        🤲
+                    </div>
+                    <span class="font-headline text-primary text-lg font-medium">J'ai besoin d'Allah</span>
+                    <div class="absolute inset-0 rounded-xl ring-2 ring-primary/0 group-hover:ring-primary/10 transition-all duration-700"></div>
+                </button>
+            </div>
+            <!-- Decorative Quote Element -->
+            <div class="mt-20 p-4 rounded-2xl bg-tertiary-container/10 border border-outline-variant/10 text-center max-w-xl mx-auto backdrop-blur-sm">
+                <span class="material-symbols-outlined text-primary/40 block mb-4" data-icon="auto_awesome">auto_awesome</span>
+                <p class="font-headline italic text-on-surface-variant text-lg leading-relaxed">
+                    "N’est-ce pas par l’évocation d’Allah que les cœurs s’apaisent ?"
+                </p>
+                <p class="mt-4 font-label text-xs uppercase tracking-widest text-primary/60 font-medium">Sourate Ar-Ra'd — 13:28</p>
+            </div>
+        </main>
+        <!-- Bottom Navigation (BottomNavBar Shared Component) -->
+        <nav class="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-8 z-50 bg-white/40 dark:bg-stone-900/40 backdrop-blur-2xl px-6 py-3 rounded-full border border-rose-100/20 shadow-2xl shadow-rose-900/5 md:hidden">
+            <a class="text-rose-900 dark:text-rose-100 scale-110 bg-rose-200/30 dark:bg-rose-800/30 rounded-full p-2 transition-transform duration-700 active:scale-95" href="#">
+                <span class="material-symbols-outlined" data-icon="auto_awesome" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+            </a>
+            <a class="text-rose-800/40 dark:text-stone-400 p-2 hover:scale-105 transition-transform duration-700 active:scale-95" href="#">
+                <span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+            </a>
+            <a class="text-rose-800/40 dark:text-stone-400 p-2 hover:scale-105 transition-transform duration-700 active:scale-95" href="#">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+            </a>
+        </nav>
+        <!-- Visual Texture Overlay -->
+        <div class="fixed inset-0 pointer-events-none opacity-20 mix-blend-soft-light" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBLEptvw58KgPLlOi9E_N8yihKV_W0GsqyvuO3NVkOxrAJYJeaYJuL76NO1J8mcQFVJrPRLoxmTofOiBtsacUnVV8VgcdoNPaKNIDlhH8PZ5fLOEUJ-MvHVZcLjUGLzI2RtjVxR2XlLMgz4mQ9GrT3Z0vo-7KfQ66wGDLNUB3W7k_x5-1AlJCUaZ6HqHizUE6hj_lqtTpchPiRLazxMiTByTjmrOkbM_wIYMfneGEKMUQ788EbUTTgGwl5lMSrLHZhvhnN080AyUjE');"></div>
+        <!-- Decorative Floating Element -->
+        <div class="fixed -bottom-32 -left-32 w-96 h-96 bg-primary-container/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="fixed -top-32 -right-32 w-96 h-96 bg-secondary-container/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <script src="data/content.js"></script>
+        <script src="js/app.js"></script>
+    </body>
+</html>

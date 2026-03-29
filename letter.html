@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "inverse-surface": "#31302d",
+          "secondary": "#745a27",
+          "surface-variant": "#e6e2dd",
+          "surface-container-low": "#f7f3ee",
+          "on-surface-variant": "#514346",
+          "outline-variant": "#d6c2c5",
+          "on-surface": "#1c1c19",
+          "on-secondary-container": "#795f2b",
+          "tertiary": "#645d5e",
+          "on-primary-fixed": "#380a1b",
+          "tertiary-fixed-dim": "#cec4c6",
+          "inverse-on-surface": "#f4f0eb",
+          "secondary-fixed": "#ffdea4",
+          "on-secondary-fixed": "#261900",
+          "secondary-fixed-dim": "#e4c285",
+          "on-primary-fixed-variant": "#6d3546",
+          "surface-container-high": "#ebe8e3",
+          "secondary-container": "#fedb9b",
+          "on-background": "#1c1c19",
+          "surface-container-lowest": "#ffffff",
+          "primary-container": "#f2a7bb",
+          "on-secondary-fixed-variant": "#5a4312",
+          "outline": "#847376",
+          "on-primary-container": "#723a4b",
+          "on-tertiary-fixed-variant": "#4c4547",
+          "on-error-container": "#93000a",
+          "on-tertiary": "#ffffff",
+          "surface-container-highest": "#e6e2dd",
+          "on-primary": "#ffffff",
+          "on-tertiary-container": "#50494b",
+          "primary-fixed-dim": "#feb1c6",
+          "background": "#fdf9f4",
+          "surface-container": "#f1ede8",
+          "error": "#ba1a1a",
+          "on-tertiary-fixed": "#1f1a1c",
+          "error-container": "#ffdad6",
+          "on-error": "#ffffff",
+          "primary-fixed": "#ffd9e1",
+          "primary": "#884c5e",
+          "surface-bright": "#fdf9f4",
+          "inverse-primary": "#feb1c6",
+          "surface-dim": "#ddd9d5",
+          "tertiary-container": "#c3b9bb",
+          "surface": "#fdf9f4",
+          "surface-tint": "#884c5e",
+          "tertiary-fixed": "#ebe0e2",
+          "on-secondary": "#ffffff"
+        },
+        fontFamily: {
+          "headline": ["Noto Serif"],
+          "body": ["Plus Jakarta Sans"],
+          "label": ["Plus Jakarta Sans"],
+          "arabic": ["Amiri"]
+        },
+        borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+  .vellum-texture {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+  }
+  /* Animation d'apparition douce au chargement */
+  @keyframes fadeBloom {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-bloom {
+    animation: fadeBloom 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+</style>
+<style>
+  body { min-height: max(884px, 100dvh); }
+</style>
+</head>
+
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+
+  <!-- Top Navigation -->
+  <header class="fixed top-0 w-full z-50 flex items-center justify-between px-6 py-8 pointer-events-none">
+    <a class="pointer-events-auto group flex items-center gap-2 text-primary/60 hover:text-primary transition-all duration-500" href="index.html">
+      <span class="material-symbols-outlined text-2xl">home</span>
+    </a>
+    <div class="pointer-events-auto opacity-40 hover:opacity-100 transition-opacity duration-700">
+      <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+    </div>
+  </header>
+
+  <!-- Main Canvas -->
+  <main class="relative min-h-screen flex flex-col items-center justify-center px-6 py-24 sm:py-14">
+
+    <!-- Background Bloom Decor -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+      <div class="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-primary-container/20 blur-[120px] rounded-full"></div>
+      <div class="absolute bottom-[-5%] right-[-5%] w-[50%] h-[50%] bg-secondary-container/10 blur-[100px] rounded-full"></div>
+    </div>
+
+    <!-- Letter Container -->
+    <article class="relative w-full max-w-2xl z-10 fade-bloom">
+
+      <!-- Letter Sheet -->
+      <div class="relative bg-surface-container-lowest shadow-[0_40px_100px_rgba(136,76,94,0.08)] rounded-xl overflow-hidden px-8 py-16 sm:px-16 sm:py-24 border border-outline-variant/10">
+
+        <!-- Texture Overlay -->
+        <div class="absolute inset-0 vellum-texture pointer-events-none"></div>
+
+        <!-- Letter Content -->
+        <div class="relative flex flex-col items-center text-center">
+
+          <!-- Intro label -->
+          <span class="font-label text-primary/40 text-[10px] uppercase tracking-[0.3em] mb-12">À ma douce moitié</span>
+
+          <!-- ✅ LETTRE : texte injecté dynamiquement par app.js -->
+          <div class="font-headline text-lg sm:text-xl leading-[1.8] text-on-surface-variant italic mb-16 space-y-8">
+            <p id="lettre-texte"></p>
+          </div>
+
+          <!-- Islamic Divider -->
+          <div class="flex items-center justify-center gap-4 w-full mb-16">
+            <div class="h-[1px] w-12 bg-gradient-to-r from-transparent to-secondary/30"></div>
+            <span class="text-secondary/60 text-sm tracking-widest font-arabic">﷽</span>
+            <div class="h-[1px] w-12 bg-gradient-to-l from-transparent to-secondary/30"></div>
+          </div>
+
+          <!-- ✅ VERSET CORANIQUE : injecté dynamiquement par app.js -->
+          <div class="w-full space-y-6">
+            <div id="verset-arabe" class="font-arabic text-3xl sm:text-4xl text-secondary leading-relaxed px-4 text-right" dir="rtl"></div>
+            <div id="verset-traduction" class="font-headline italic text-on-surface/60 text-sm sm:text-base leading-relaxed px-6"></div>
+            <div id="verset-reference" class="font-label text-[10px] text-primary/30 uppercase tracking-widest"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Zone boutons -->
+      <div class="mt-16 flex flex-col items-center gap-6">
+
+        <!-- Bouton : nouvelle lettre -->
+        <button onclick="nouvelleLettre()" class="group flex items-center gap-3 text-primary/50 hover:text-primary transition-all duration-700">
+          <span class="h-[1px] w-8 bg-primary/20 group-hover:w-12 transition-all duration-700"></span>
+          <span class="font-label text-xs uppercase tracking-[0.2em]">Lire une autre lettre</span>
+          <span class="h-[1px] w-8 bg-primary/20 group-hover:w-12 transition-all duration-700"></span>
+        </button>
+
+        <!-- ✅ Bouton : fait islamique -->
+        <button onclick="afficherFaitIslamique()" class="group flex items-center gap-3 text-secondary/50 hover:text-secondary transition-all duration-700">
+          <span class="h-[1px] w-8 bg-secondary/20 group-hover:w-12 transition-all duration-700"></span>
+          <span class="font-label text-xs uppercase tracking-[0.2em]">✨ Un fait islamique</span>
+          <span class="h-[1px] w-8 bg-secondary/20 group-hover:w-12 transition-all duration-700"></span>
+        </button>
+
+        <!-- ✅ Zone d'affichage du fait islamique (cachée par défaut) -->
+        <div id="fait-islamique-zone" class="hidden mt-4 p-8 rounded-2xl bg-tertiary-container/10 border border-outline-variant/10 text-center max-w-xl mx-auto backdrop-blur-sm transition-all duration-700">
+          <span class="material-symbols-outlined text-secondary/40 block mb-4 text-xl">auto_awesome</span>
+          <p id="fait-islamique-texte" class="font-headline italic text-on-surface-variant text-base leading-relaxed"></p>
+          <p id="fait-islamique-source" class="mt-4 font-label text-[10px] uppercase tracking-widest text-secondary/50"></p>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- Floating decoration -->
+    <div class="fixed bottom-12 right-12 flex flex-col items-center gap-4 opacity-30">
+      <div class="w-[1px] h-24 bg-gradient-to-t from-primary/40 to-transparent"></div>
+      <span class="material-symbols-outlined text-primary scale-75" style="font-variation-settings: 'FILL' 1;">favorite</span>
+    </div>
+
+  </main>
+
+  <!-- Background Grain -->
+  <div class="fixed inset-0 pointer-events-none opacity-[0.015] contrast-125 mix-blend-multiply">
+    <div class="absolute inset-0 vellum-texture"></div>
+  </div>
+
+  <script src="data/content.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
